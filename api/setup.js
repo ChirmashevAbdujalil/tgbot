@@ -19,7 +19,7 @@ export default async function handler(req, res) {
 
   check('BOT_TOKEN', !!c.token);
   check('ADMIN_IDS', c.admins.length > 0, c.admins.join(', ') || 'kamida bitta admin ID kiriting');
-  const fromRequired = !(process.env.POST_CHANNEL || '').trim() && c.postChannel;
+  const fromRequired = !(process.env.POST_CHANNEL || process.env.POST_CHANNELS || '').trim() && c.postChannel;
   check(
     'POST_CHANNEL',
     !!c.postChannel,
