@@ -149,7 +149,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 | `BOT_TOKEN` | `123456:AAA...` | BotFather tokeni |
 | `ADMIN_IDS` | `111111111,222222222` | So‘rovnoma yarata oladiganlar |
 | `POST_CHANNEL` | `@mening_kanalim` | **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
-| `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. **Botdan umuman foydalanish** uchun a’zo bo‘lish shart bo‘lgan kanallar. Bo‘sh bo‘lsa — `POST_CHANNEL` |
+| `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. Qo‘shimcha majburiy kanallar. Botdan foydalanish va ovoz berish uchun asosiy kanal **va** shu kanallarga a’zolik shart; ro‘yxatlarda asosiy kanal birinchi turadi |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
 | `SHOW_COUNTS` | `true` | Tugmalarda ovozlar soni ko‘rinsinmi |
 | `PLAN_GREEN`, `PLAN_BLUE` | `100`, `50` | Ixtiyoriy. Reja bo‘yicha rang chegaralari (%) |
