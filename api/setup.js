@@ -19,7 +19,15 @@ export default async function handler(req, res) {
 
   check('BOT_TOKEN', !!c.token);
   check('ADMIN_IDS', c.admins.length > 0, c.admins.join(', ') || 'kamida bitta admin ID kiriting');
-  check('POST_CHANNEL', !!c.postChannel, c.postChannel || 'kanalni kiriting, masalan @kanal');
+  const fromRequired = !(process.env.POST_CHANNEL || '').trim() && c.postChannel;
+  check(
+    'POST_CHANNEL',
+    !!c.postChannel,
+    fromRequired ? `${c.postChannel} (REQUIRED_CHANNELS dan olindi)` : c.postChannel || 'kanalni kiriting, masalan @kanal',
+  );
+  // Tashxis uchun: nomida CHANNEL bor o‘zgaruvchilar (faqat nomlari, qiymatlari emas)
+  report.channel_vars = Object.keys(process.env).filter((k) => /CHAN/i.test(k));
+  report.environment = process.env.VERCEL_ENV || 'local';
   check('Redis', hasRedis(), hasRedis() ? 'ulangan' : 'Upstash Redis ni ulang');
   if (!c.token) return res.status(200).json(report);
 
