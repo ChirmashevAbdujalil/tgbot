@@ -17,7 +17,7 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    - A’zo bo‘lsa, ovoz qabul qilinadi va kanal postidagi sonlar yangilanadi.
 5. Har bir foydalanuvchi bitta so‘rovnomada faqat **bir marta** ovoz bera oladi.
 6. Adminlar (`ADMIN_IDS`) uchun umumiy a’zolik tekshiruvi yo‘q.
-7. Ovoz bergan odam **asosiy kanaldan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
+7. Ovoz bergan odam **asosiy kanaldan yoki majburiy kanallardan biridan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
    variant soni kamayadi (kanal postida ham), statistikada «🚪 chiqib ketgani uchun ayirildi» deb ko‘rsatiladi,
    foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
@@ -35,6 +35,19 @@ hozirgi rejasi va ovozini ko‘rsatadi. Keyin yuborasiz:
 | `0` | rejani olib tashlash |
 
 Bir qatorda ham bo‘ladi: `/reja 1 130`, `/reja 1 2=150`. Statistika xabaridagi «🎯 Rejani o‘zgartirish» tugmasi ham shu oynani ochadi.
+
+## /royxat — kim kimga ovoz bergan (faqat adminlar)
+
+- Ovoz berganlar ro‘yxati: ism (bosilsa profili ochiladi), @username, qaysi variantga va qachon ovoz bergani.
+  Eng yangisi yuqorida, 20 tadan sahifalarga bo‘lingan (◀️ ▶️), variant bo‘yicha filtr tugmalari bor.
+- «🚪 Chiqib ketganlar» — kim, qaysi variantdan, **qaysi kanaldan** chiqib ketgani (yoki chiqarib yuborilgani) va qachon.
+- «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
+- `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
+- Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
+- Ism va username shu yangilanishdan keyin berilgan ovozlar uchun saqlanadi; avvalgi ovozlar faqat Telegram ID bilan ko‘rinadi.
+
+Ovoz **asosiy kanaldan** yoki **`REQUIRED_CHANNELS` dagi kanallardan** biridan chiqib ketilganda ayiriladi
+(ovoz berish uchun ularning hammasiga a’zolik shart).
 
 ## Tugma ranglari
 
@@ -105,6 +118,7 @@ Reja kiritish formati:
 | `/stats` | Umumiy statistika: barcha so‘rovnomalar, jami ovozlar, jami reja va bajarilish %, chiqib ketganlar soni |
 | `/results ID` | Bitta so‘rovnoma: har bir variant `ovoz / reja (%)`, qancha qolgani, chiqib ketganlar |
 | `/reja` | Faol so‘rovnoma variantlariga reja kiritish/o‘zgartirish (pastda batafsil) |
+| `/royxat` | Kim kimga ovoz bergan va kanaldan chiqib ketganlar ro‘yxati, Excel (CSV) fayl |
 | `/target ID 130`, `/target ID 2 150` | Rejani tezkor o‘zgartirish (eski usul) |
 | `/deadline ID 25.12.2026 18:00` | Muddatni o‘zgartirish (`3 kun`, `12 soat` ham bo‘ladi; `off` — olib tashlash) |
 | `/close ID`, `/open ID` | Ovoz berishni yakunlash / qayta ochish |
