@@ -19,7 +19,9 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 6. Adminlar (`ADMIN_IDS`) uchun umumiy a’zolik tekshiruvi yo‘q.
 7. Ovoz bergan odam **asosiy kanaldan yoki majburiy kanallardan biridan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
    variant soni kamayadi (kanal postida ham), statistikada «🚪 chiqib ketgani uchun ayirildi» deb ko‘rsatiladi,
-   foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
+   foydalanuvchiga esa xabar boradi. Kanalga **qayta a’zo bo‘lsa, ovozi avtomatik ravishda avvalgi variantiga tiklanadi**
+   (barcha majburiy kanallarga qaytgandan keyin; yopilgan yoki muddati tugagan so‘rovnomada tiklanmaydi;
+   agar u o‘zi qayta ovoz bergan bo‘lsa — tiklanmaydi, ikki marta hisoblanmaydi).
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
 ## /reja — faol so‘rovnomaga reja kiritish
