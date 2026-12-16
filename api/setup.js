@@ -1,6 +1,7 @@
 import { tg } from '../lib/telegram.js';
 import { cfg } from '../lib/config.js';
 import { hasRedis } from '../lib/db.js';
+import { ADMIN_COMMANDS, USER_COMMANDS } from '../lib/commands.js';
 
 // Bir martalik sozlash: https://<loyiha>.vercel.app/api/setup?secret=<WEBHOOK_SECRET>
 // Webhook ni o‘rnatadi, buyruqlar menyusini qo‘yadi va sozlamalarni tekshiradi.
@@ -46,19 +47,9 @@ export default async function handler(req, res) {
     });
     check('webhook', true, hook);
 
-    await tg('setMyCommands', { commands: [{ command: 'start', description: 'Boshlash' }] });
-    const adminCommands = [
-      { command: 'new', description: 'Yangi so‘rovnoma' },
-      { command: 'stats', description: 'Umumiy statistika' },
-      { command: 'results', description: 'So‘rovnoma statistikasi: /results ID' },
-      { command: 'target', description: 'Reja: /target ID 130' },
-      { command: 'deadline', description: 'Muddat: /deadline ID 25.12.2026 18:00' },
-      { command: 'close', description: 'Yakunlash: /close ID' },
-      { command: 'open', description: 'Qayta ochish: /open ID' },
-      { command: 'cancel', description: 'Bekor qilish' },
-    ];
+    await tg('setMyCommands', { commands: USER_COMMANDS });
     for (const id of c.admins) {
-      await tg('setMyCommands', { commands: adminCommands, scope: { type: 'chat', chat_id: id } }).catch(() => {});
+      await tg('setMyCommands', { commands: ADMIN_COMMANDS, scope: { type: 'chat', chat_id: id } }).catch(() => {});
     }
 
     // Bot har bir kanalda admin bo‘lishi shart (post joylash va a’zolikni tekshirish uchun)

@@ -22,6 +22,35 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
+## /reja — faol so‘rovnomaga reja kiritish
+
+`/reja` yozilsa, bot faol so‘rovnomani tanlashni so‘raydi (bitta bo‘lsa — darhol ochadi), har bir variantning
+hozirgi rejasi va ovozini ko‘rsatadi. Keyin yuborasiz:
+
+| Yuborasiz | Natija |
+|---|---|
+| `130` | hamma variantlarga 130 |
+| har qatorda bitta son | har bir variantga tartib bilan |
+| `2=150` yoki `2=150, 5=200` | faqat shu variant(lar)ga |
+| `0` | rejani olib tashlash |
+
+Bir qatorda ham bo‘ladi: `/reja 1 130`, `/reja 1 2=150`. Statistika xabaridagi «🎯 Rejani o‘zgartirish» tugmasi ham shu oynani ochadi.
+
+## Tugma ranglari
+
+**Reja kiritilgan bo‘lsa** — har bir variant rangi reja bajarilishiga qarab:
+
+| Rang | Shart |
+|---|---|
+| 🟢 yashil | reja bajarildi (≥100%) |
+| 🔵 ko‘k | 50–99% |
+| 🔴 qizil | 50% dan kam |
+
+Chegaralarni `PLAN_GREEN` (standart `100`) va `PLAN_BLUE` (standart `50`) o‘zgaruvchilari bilan o‘zgartirish mumkin.
+Rejasi `0` bo‘lgan variant rangsiz qoladi. Medallar (🥇🥈🥉) baribir eng ko‘p ovoz olganlarda turadi.
+
+**Reja kiritilmagan bo‘lsa** — TOP-3 bo‘yicha (pastga qarang).
+
 ## TOP-3 (medal va rang)
 
 Eng ko‘p ovoz olgan 3 ta variant kanal postida medal va rangli tugma bilan ajratiladi:
@@ -34,6 +63,8 @@ Eng ko‘p ovoz olgan 3 ta variant kanal postida medal va rangli tugma bilan ajr
 ```
 
 - Har bir ovozdan (va kanaldan chiqib ketishdan) keyin reyting qayta hisoblanadi, medallar o‘z-o‘zidan ko‘chadi.
+- Ovoz bosilgan zahoti bazaga yoziladi. Ovozlar juda tez kelganda Telegram post tahririni vaqtincha cheklashi mumkin —
+  bunday holda post keyingi ovozda yoki 1 daqiqa ichida avtomatik yangilanadi (raqamlar yo‘qolmaydi).
 - Teng ovozlilar bir xil medal oladi (olimpiada tartibi): 5, 5, 4 → 🥇 🥇 🥉.
 - Ovozi yo‘q (0) variantlarga medal berilmaydi.
 - Rangli tugmalar Telegram’ning 2026-yil fevraldan keyingi ilovalarida ko‘rinadi; eski ilovalarda faqat medal ko‘rinadi.
@@ -73,8 +104,8 @@ Reja kiritish formati:
 | `/new` | Yangi so‘rovnoma |
 | `/stats` | Umumiy statistika: barcha so‘rovnomalar, jami ovozlar, jami reja va bajarilish %, chiqib ketganlar soni |
 | `/results ID` | Bitta so‘rovnoma: har bir variant `ovoz / reja (%)`, qancha qolgani, chiqib ketganlar |
-| `/target ID 130` | Hamma variantlar rejasini o‘zgartirish |
-| `/target ID 2 150` | Faqat 2-variant rejasini o‘zgartirish |
+| `/reja` | Faol so‘rovnoma variantlariga reja kiritish/o‘zgartirish (pastda batafsil) |
+| `/target ID 130`, `/target ID 2 150` | Rejani tezkor o‘zgartirish (eski usul) |
 | `/deadline ID 25.12.2026 18:00` | Muddatni o‘zgartirish (`3 kun`, `12 soat` ham bo‘ladi; `off` — olib tashlash) |
 | `/close ID`, `/open ID` | Ovoz berishni yakunlash / qayta ochish |
 | `/cancel` | Joriy amalni bekor qilish |
@@ -106,6 +137,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 | `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. **Botdan umuman foydalanish** uchun a’zo bo‘lish shart bo‘lgan kanallar. Bo‘sh bo‘lsa — `POST_CHANNEL` |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
 | `SHOW_COUNTS` | `true` | Tugmalarda ovozlar soni ko‘rinsinmi |
+| `PLAN_GREEN`, `PLAN_BLUE` | `100`, `50` | Ixtiyoriy. Reja bo‘yicha rang chegaralari (%) |
 | `HIGHLIGHT_TOP` | `3` | Ixtiyoriy. TOP nechta variant medal/rang bilan ajratilsin (`0` — o‘chirish) |
 
 4. O‘zgaruvchilarni qo‘shgach **Redeploy** qiling.
