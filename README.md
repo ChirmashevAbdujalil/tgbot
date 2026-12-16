@@ -75,7 +75,8 @@ Eng ko‘p ovoz olgan 3 ta variant kanal postida medal va rangli tugma bilan ajr
    Mamasolieva Matlyubaxon — 12
 ```
 
-- Har bir ovozdan (va kanaldan chiqib ketishdan) keyin reyting qayta hisoblanadi, medallar o‘z-o‘zidan ko‘chadi.
+- 🥇🥈🥉 o‘rinlardagilar postda **eng tepada** turadi (o‘rni bo‘yicha), qolganlar asl tartibda.
+- Har bir ovozdan (va kanaldan chiqib ketishdan) keyin reyting qayta hisoblanadi, medallar o‘z-o‘zidan ko‘chadi. Tartib o‘zgarsa ham har bir tugma o‘z variantiga ovoz beradi.
 - Ovoz bosilgan zahoti bazaga yoziladi. Ovozlar juda tez kelganda Telegram post tahririni vaqtincha cheklashi mumkin —
   bunday holda post keyingi ovozda yoki 1 daqiqa ichida avtomatik yangilanadi (raqamlar yo‘qolmaydi).
 - Teng ovozlilar bir xil medal oladi (olimpiada tartibi): 5, 5, 4 → 🥇 🥇 🥉.
