@@ -7,10 +7,15 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 1. Admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** har birini yangi qatordan yuboradi.
 2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
-4. Bot foydalanuvchi belgilangan kanal(lar)ga **a’zo ekanini tekshiradi**:
-   - a’zo bo‘lsa — ovoz qabul qilinadi, kanal postidagi sonlar yangilanadi;
-   - a’zo bo‘lmasa — «➕ Kanalga o‘tish» va «✅ A’zo bo‘ldim — tekshirish» tugmalari chiqadi.
+4. A’zolik ikki bosqichda tekshiriladi:
+   - **Botdan foydalanish uchun** — `REQUIRED_CHANNELS` dagi kanal(lar)ga a’zo bo‘lish shart.
+     A’zo bo‘lmagan foydalanuvchiga bot hech narsa qilmaydi, faqat «➕ Kanalga o‘tish» va
+     «✅ A’zo bo‘ldim — tekshirish» tugmalarini ko‘rsatadi.
+   - **Ovoz berish uchun** — yuqoridagilarga qo‘shimcha ravishda **asosiy kanalga** (`POST_CHANNEL`) a’zo bo‘lish shart.
+     A’zo bo‘lmasa, ovoz qabul qilinmaydi va a’zo bo‘lish tugmalari chiqadi.
+   - A’zo bo‘lsa, ovoz qabul qilinadi va kanal postidagi sonlar yangilanadi.
 5. Har bir foydalanuvchi bitta so‘rovnomada faqat **bir marta** ovoz bera oladi.
+6. Adminlar (`ADMIN_IDS`) uchun umumiy a’zolik tekshiruvi yo‘q.
 
 Admin buyruqlari: `/new`, `/polls`, `/results ID`, `/close ID`, `/open ID`, `/cancel`.
 
@@ -34,8 +39,8 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 |---|---|---|
 | `BOT_TOKEN` | `123456:AAA...` | BotFather tokeni |
 | `ADMIN_IDS` | `111111111,222222222` | So‘rovnoma yarata oladiganlar |
-| `POST_CHANNEL` | `@mening_kanalim` | Post joylanadigan kanal (`@username` yoki `-100...`) |
-| `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. A’zolik tekshiriladigan kanallar. Bo‘sh bo‘lsa — `POST_CHANNEL` |
+| `POST_CHANNEL` | `@mening_kanalim` | **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
+| `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. **Botdan umuman foydalanish** uchun a’zo bo‘lish shart bo‘lgan kanallar. Bo‘sh bo‘lsa — `POST_CHANNEL` |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
 | `SHOW_COUNTS` | `true` | Tugmalarda ovozlar soni ko‘rinsinmi |
 

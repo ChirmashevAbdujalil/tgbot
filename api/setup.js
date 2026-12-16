@@ -50,7 +50,7 @@ export default async function handler(req, res) {
     }
 
     // Bot har bir kanalda admin bo‘lishi shart (post joylash va a’zolikni tekshirish uchun)
-    const channels = [...new Set([c.postChannel, ...c.requiredChannels].filter(Boolean))];
+    const channels = [...new Set([c.postChannel, ...c.gateChannels].filter(Boolean))];
     for (const ch of channels) {
       try {
         const m = await tg('getChatMember', { chat_id: ch, user_id: me.id });
