@@ -55,7 +55,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 ### 3. Vercel’ga joylash
 1. Ushbu repozitoriyni [vercel.com/new](https://vercel.com/new) orqali import qiling (Framework: **Other**).
 2. Loyiha → **Storage** (yoki Marketplace) → **Upstash for Redis** → *Create* va loyihaga ulang.
-   Kerakli `KV_REST_API_URL` va `KV_REST_API_TOKEN` avtomatik qo‘shiladi.
+   Kerakli o‘zgaruvchilar (`KV_REST_API_URL`/`KV_REST_API_TOKEN` yoki `REDIS_URL`) avtomatik qo‘shiladi — bot ularning har birini taniydi.
 3. **Settings → Environment Variables** ga qo‘shing:
 
 | O‘zgaruvchi | Misol | Izoh |
