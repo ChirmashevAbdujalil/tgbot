@@ -4,7 +4,7 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 
 ## Qanday ishlaydi
 
-1. Admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** har birini yangi qatordan yuboradi →
+1. admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** (2 tadan 30 tagacha) har birini yangi qatordan yuboradi →
    har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip` → **ovoz berish muddatini** kiritadi yoki `/skip`.
 2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
