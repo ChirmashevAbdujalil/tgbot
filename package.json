@@ -1,0 +1,16 @@
+{
+  "name": "tg-poll-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kanalga a’zo bo‘lganlargina ovoz bera oladigan so‘rovnoma boti (Vercel uchun)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  }
+}
