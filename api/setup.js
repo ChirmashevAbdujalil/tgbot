@@ -23,7 +23,9 @@ export default async function handler(req, res) {
   check(
     'POST_CHANNEL',
     !!c.postChannel,
-    fromRequired ? `${c.postChannel} (REQUIRED_CHANNELS dan olindi)` : c.postChannel || 'kanalni kiriting, masalan @kanal',
+    fromRequired
+      ? `${c.postChannel} (REQUIRED_CHANNELS dan olindi)`
+      : c.postChannel || 'kanalni kiriting, masalan @kanal',
   );
   // Tashxis uchun: nomida CHANNEL bor o‘zgaruvchilar (faqat nomlari, qiymatlari emas)
   report.channel_vars = Object.keys(process.env).filter((k) => /CHAN/i.test(k));
@@ -50,6 +52,7 @@ export default async function handler(req, res) {
       { command: 'stats', description: 'Umumiy statistika' },
       { command: 'results', description: 'So‘rovnoma statistikasi: /results ID' },
       { command: 'target', description: 'Reja: /target ID 130' },
+      { command: 'deadline', description: 'Muddat: /deadline ID 25.12.2026 18:00' },
       { command: 'close', description: 'Yakunlash: /close ID' },
       { command: 'open', description: 'Qayta ochish: /open ID' },
       { command: 'cancel', description: 'Bekor qilish' },

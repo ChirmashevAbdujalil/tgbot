@@ -5,7 +5,7 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 ## Qanday ishlaydi
 
 1. Admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** har birini yangi qatordan yuboradi →
-   har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip`.
+   har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip` → **ovoz berish muddatini** kiritadi yoki `/skip`.
 2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
 4. A’zolik ikki bosqichda tekshiriladi:
@@ -22,6 +22,27 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
+## Ovoz berish muddati
+
+Muddat formatlari (Toshkent vaqti, boshqa vaqt mintaqasi uchun `TZ_NAME`, masalan `Europe/Moscow`):
+- `25.12.2026 18:00`, `25.12 18:00`, `25.12.2026` (kun oxiri — 23:59), `18:00` (bugun yoki ertaga);
+- `30 daqiqa`, `12 soat`, `3 kun`, `1 hafta`;
+- `/skip` — muddatsiz.
+
+Muddat qo‘yilgan bo‘lsa, kanal postida «⏳ 25.12.2026 18:00 gacha» tugmasi chiqadi (bosilsa, qancha vaqt qolgani ko‘rinadi).
+Muddat tugagach ovoz berish avtomatik yopiladi, post tugmasi «⏰ Ovoz berish muddati tugagan» ga o‘zgaradi
+va so‘rovnomani yaratgan adminga yakuniy natijalar yuboriladi.
+
+Muddat o‘tgandan keyin hech kim ovoz bera olmaydi (bu aniq ishlaydi). Kanal postidagi yozuv esa botga
+navbatdagi so‘rov kelganda (istalgan foydalanuvchidan) yangilanadi. Post aynan o‘z vaqtida yangilanishini xohlasangiz,
+[cron-job.org](https://cron-job.org) da bepul vazifa yarating — har 5 daqiqada quyidagi manzilni ochsin:
+
+```
+https://<loyihangiz>.vercel.app/api/cron?secret=<WEBHOOK_SECRET>
+```
+
+`/deadline ID ...` bilan muddatni uzaytirish mumkin — muddat tugagani uchun yopilgan so‘rovnoma qayta ochiladi.
+
 ## Reja va statistika (admin uchun)
 
 Reja kiritish formati:
@@ -36,6 +57,7 @@ Reja kiritish formati:
 | `/results ID` | Bitta so‘rovnoma: har bir variant `ovoz / reja (%)`, qancha qolgani, chiqib ketganlar |
 | `/target ID 130` | Hamma variantlar rejasini o‘zgartirish |
 | `/target ID 2 150` | Faqat 2-variant rejasini o‘zgartirish |
+| `/deadline ID 25.12.2026 18:00` | Muddatni o‘zgartirish (`3 kun`, `12 soat` ham bo‘ladi; `off` — olib tashlash) |
 | `/close ID`, `/open ID` | Ovoz berishni yakunlash / qayta ochish |
 | `/cancel` | Joriy amalni bekor qilish |
 
@@ -105,8 +127,10 @@ Lokal sinovdan keyin Vercel’ga qaytish uchun `/api/setup` ni qayta oching.
 ```
 api/webhook.js   – Telegram yangiliklarini qabul qiladi
 api/setup.js     – webhook o‘rnatish va sozlamalarni tekshirish
+api/cron.js      – muddati tugagan so‘rovnomalarni yopish (ixtiyoriy tashqi cron uchun)
 lib/bot.js       – bot mantig‘i (so‘rovnoma yaratish, a’zolik tekshiruvi, ovoz berish)
 lib/db.js        – Upstash Redis (lokal sinovda — xotira)
 lib/telegram.js  – Bot API so‘rovlari
+lib/time.js      – muddatni o‘qish va ko‘rsatish
 scripts/dev.js   – lokal polling rejimi
 ```
