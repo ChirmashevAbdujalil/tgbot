@@ -22,6 +22,24 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
+## TOP-3 (medal va rang)
+
+Eng ko‘p ovoz olgan 3 ta variant kanal postida medal va rangli tugma bilan ajratiladi:
+
+```
+🥇 Musayeva Odinaxon — 52      (yashil)
+🥈 Turgunov Qudratillo — 47    (ko‘k)
+🥉 Qodirov Maqsudbek — 40      (ko‘k)
+   Mamasolieva Matlyubaxon — 12
+```
+
+- Har bir ovozdan (va kanaldan chiqib ketishdan) keyin reyting qayta hisoblanadi, medallar o‘z-o‘zidan ko‘chadi.
+- Teng ovozlilar bir xil medal oladi (olimpiada tartibi): 5, 5, 4 → 🥇 🥇 🥉.
+- Ovozi yo‘q (0) variantlarga medal berilmaydi.
+- Rangli tugmalar Telegram’ning 2026-yil fevraldan keyingi ilovalarida ko‘rinadi; eski ilovalarda faqat medal ko‘rinadi.
+- `HIGHLIGHT_TOP` — nechta o‘rin ajratilsin (`1`–`3`, standart `3`; `0` — o‘chirish).
+- `SHOW_COUNTS=false` bo‘lsa, reyting ham yashiriladi (yakunlangach ko‘rinadi).
+
 ## Ovoz berish muddati
 
 Muddat formatlari (Toshkent vaqti, boshqa vaqt mintaqasi uchun `TZ_NAME`, masalan `Europe/Moscow`):
@@ -88,6 +106,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 | `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. **Botdan umuman foydalanish** uchun a’zo bo‘lish shart bo‘lgan kanallar. Bo‘sh bo‘lsa — `POST_CHANNEL` |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
 | `SHOW_COUNTS` | `true` | Tugmalarda ovozlar soni ko‘rinsinmi |
+| `HIGHLIGHT_TOP` | `3` | Ixtiyoriy. TOP nechta variant medal/rang bilan ajratilsin (`0` — o‘chirish) |
 
 4. O‘zgaruvchilarni qo‘shgach **Redeploy** qiling.
 
