@@ -43,6 +43,7 @@ Bir qatorda ham bo‘ladi: `/reja 1 130`, `/reja 1 2=150`. Statistika xabaridagi
 - Ovoz berganlar ro‘yxati: ism (bosilsa profili ochiladi), @username, qaysi variantga va qachon ovoz bergani.
   Eng yangisi yuqorida, 20 tadan sahifalarga bo‘lingan (◀️ ▶️), variant bo‘yicha filtr tugmalari bor.
 - «🚪 Chiqib ketganlar» — kim, qaysi variantdan, **qaysi kanaldan** chiqib ketgani (yoki chiqarib yuborilgani) va qachon.
+- «♻️ Qaytganlar» — kanalga qayta a’zo bo‘lib, ovozi avtomatik tiklanganlar.
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
