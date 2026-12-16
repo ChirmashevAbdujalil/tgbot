@@ -4,7 +4,8 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 
 ## Qanday ishlaydi
 
-1. Admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** har birini yangi qatordan yuboradi.
+1. Admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** har birini yangi qatordan yuboradi →
+   har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip`.
 2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
 4. A’zolik ikki bosqichda tekshiriladi:
@@ -16,8 +17,30 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    - A’zo bo‘lsa, ovoz qabul qilinadi va kanal postidagi sonlar yangilanadi.
 5. Har bir foydalanuvchi bitta so‘rovnomada faqat **bir marta** ovoz bera oladi.
 6. Adminlar (`ADMIN_IDS`) uchun umumiy a’zolik tekshiruvi yo‘q.
+7. Ovoz bergan odam **asosiy kanaldan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
+   variant soni kamayadi (kanal postida ham), statistikada «🚪 chiqib ketgani uchun ayirildi» deb ko‘rsatiladi,
+   foydalanuvchiga esa xabar boradi. Qayta a’zo bo‘lsa, yana ovoz bera oladi.
+   Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
-Admin buyruqlari: `/new`, `/polls`, `/results ID`, `/close ID`, `/open ID`, `/cancel`.
+## Reja va statistika (admin uchun)
+
+Reja kiritish formati:
+- `130` — hamma variantlar uchun bir xil;
+- har bir variant uchun alohida son, har birini yangi qatordan (variantlar tartibida);
+- `/skip` — rejasiz.
+
+| Buyruq | Vazifasi |
+|---|---|
+| `/new` | Yangi so‘rovnoma |
+| `/stats` | Umumiy statistika: barcha so‘rovnomalar, jami ovozlar, jami reja va bajarilish %, chiqib ketganlar soni |
+| `/results ID` | Bitta so‘rovnoma: har bir variant `ovoz / reja (%)`, qancha qolgani, chiqib ketganlar |
+| `/target ID 130` | Hamma variantlar rejasini o‘zgartirish |
+| `/target ID 2 150` | Faqat 2-variant rejasini o‘zgartirish |
+| `/close ID`, `/open ID` | Ovoz berishni yakunlash / qayta ochish |
+| `/cancel` | Joriy amalni bekor qilish |
+
+Statistika xabaridagi «🔄 Yangilash» tugmasi raqamlarni joyida yangilaydi.
+Kanal postida faqat ovozlar soni ko‘rinadi, reja va foizlarni faqat admin ko‘radi.
 
 ## O‘rnatish (taxminan 10 daqiqa)
 
@@ -58,6 +81,9 @@ Biror ❌ bo‘lsa — yonidagi izohga qarab tuzating va sahifani qayta oching.
 
 Tayyor! Botga `/new` yozing.
 
+> Kanaldan chiqib ketganlarni bilish uchun Telegram botga `chat_member` yangiliklarini yuborishi kerak.
+> Bu `/api/setup` orqali yoqiladi — kodni yangilagandan keyin ham `/api/setup` ni **qayta oching**.
+
 ## Lokal sinov (ixtiyoriy)
 
 ```bash
@@ -72,7 +98,8 @@ Lokal sinovdan keyin Vercel’ga qaytish uchun `/api/setup` ni qayta oching.
 ## Eslatmalar
 - Yopiq (private) kanal uchun bot taklif havolasini o‘zi oladi — buning uchun botda «foydalanuvchilarni taklif qilish» huquqi bo‘lsin.
 - Juda ko‘p ovoz bir vaqtda kelsa, Telegram post tugmalarini yangilashni vaqtincha cheklashi mumkin — sonlar keyingi ovozda to‘g‘rilanadi, ovozlarning o‘zi esa Redis’da aniq saqlanadi (`/results`).
-- Foydalanuvchi ovoz bergandan keyin kanaldan chiqsa ham, ovozi saqlanib qoladi.
+- Chiqib ketishni kuzatish bot asosiy kanalda **admin** bo‘lgandagina ishlaydi. Bot ulanmasdan oldin chiqib ketganlar hisobga olinmaydi.
+- Kanaldan chiqib ketishni kuzatish oxirgi 50 ta so‘rovnoma uchun ishlaydi.
 
 ## Tuzilma
 ```

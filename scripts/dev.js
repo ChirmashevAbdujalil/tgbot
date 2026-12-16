@@ -10,7 +10,11 @@ console.log('Eslatma: Vercelga qaytgach /api/setup ni qayta oching, webhook o‘
 let offset = 0;
 for (;;) {
   try {
-    const updates = await tg('getUpdates', { offset, timeout: 30, allowed_updates: ['message', 'callback_query'] });
+    const updates = await tg('getUpdates', {
+      offset,
+      timeout: 30,
+      allowed_updates: ['message', 'callback_query', 'chat_member'],
+    });
     for (const u of updates) {
       offset = u.update_id + 1;
       await handleUpdate(u).catch((e) => console.error(e));

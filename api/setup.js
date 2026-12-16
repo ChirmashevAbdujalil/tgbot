@@ -32,15 +32,16 @@ export default async function handler(req, res) {
     await tg('setWebhook', {
       url: hook,
       secret_token: c.secret,
-      allowed_updates: ['message', 'callback_query'],
+      allowed_updates: ['message', 'callback_query', 'chat_member'],
     });
     check('webhook', true, hook);
 
     await tg('setMyCommands', { commands: [{ command: 'start', description: 'Boshlash' }] });
     const adminCommands = [
       { command: 'new', description: 'Yangi so‘rovnoma' },
-      { command: 'polls', description: 'So‘rovnomalar ro‘yxati' },
-      { command: 'results', description: 'Natijalar: /results ID' },
+      { command: 'stats', description: 'Umumiy statistika' },
+      { command: 'results', description: 'So‘rovnoma statistikasi: /results ID' },
+      { command: 'target', description: 'Reja: /target ID 130' },
       { command: 'close', description: 'Yakunlash: /close ID' },
       { command: 'open', description: 'Qayta ochish: /open ID' },
       { command: 'cancel', description: 'Bekor qilish' },
@@ -54,7 +55,11 @@ export default async function handler(req, res) {
     for (const ch of channels) {
       try {
         const m = await tg('getChatMember', { chat_id: ch, user_id: me.id });
-        check(`kanal ${ch}`, m.status === 'administrator', m.status === 'administrator' ? 'bot admin' : `bot admin emas (${m.status})`);
+        check(
+          `kanal ${ch}`,
+          m.status === 'administrator',
+          m.status === 'administrator' ? 'bot admin' : `bot admin emas (${m.status})`,
+        );
       } catch (e) {
         check(`kanal ${ch}`, false, e.message);
       }
