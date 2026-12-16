@@ -44,7 +44,7 @@ Bir qatorda ham bo‘ladi: `/reja 1 130`, `/reja 1 2=150`. Statistika xabaridagi
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
-- Ism va username shu yangilanishdan keyin berilgan ovozlar uchun saqlanadi; avvalgi ovozlar faqat Telegram ID bilan ko‘rinadi.
+- Har bir qator: `ID 1315159345 (Ism Familiya, @username) → Variant · vaqt`. Ismi saqlanmagan eski ovozlar uchun bot ism va username ni Telegram’dan o‘zi olib, saqlab qo‘yadi (botni bloklaganlar faqat ID bilan qoladi).
 
 Ovoz **asosiy kanaldan** yoki **`REQUIRED_CHANNELS` dagi kanallardan** biridan chiqib ketilganda ayiriladi
 (ovoz berish uchun ularning hammasiga a’zolik shart).
