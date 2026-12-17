@@ -38,6 +38,18 @@ hozirgi rejasi va ovozini ko‘rsatadi. Keyin yuborasiz:
 
 Bir qatorda ham bo‘ladi: `/reja 1 130`, `/reja 1 2=150`. Statistika xabaridagi «🎯 Rejani o‘zgartirish» tugmasi ham shu oynani ochadi.
 
+## /tahrir — variantlarni tahrirlash
+
+`/tahrir` yozilsa, bot so‘rovnoma variantlarini raqamlari bilan ko‘rsatadi. Keyin yuborasiz (bir nechtasini har birini yangi qatordan):
+
+| Yuborasiz | Natija |
+|---|---|
+| `3=Yangi nom` | 3-variant nomi o‘zgaradi (ovozlari saqlanadi) |
+| `+Yangi variant` | yangi variant qo‘shiladi (ko‘pi bilan 30 ta) |
+
+Bir qatorda ham bo‘ladi: `/tahrir 1 3=Yangi nom`. Saqlangach, kanal postidagi tugmalar avtomatik yangilanadi.
+Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga ham shu reja qo‘yiladi, aks holda `/reja` bilan kiritasiz.
+
 ## /royxat — kim kimga ovoz bergan (faqat adminlar)
 
 - Ovoz berganlar ro‘yxati: ism (bosilsa profili ochiladi), @username, qaysi variantga va qachon ovoz bergani.
@@ -122,6 +134,7 @@ Reja kiritish formati:
 | `/stats` | Umumiy statistika: barcha so‘rovnomalar, jami ovozlar, jami reja va bajarilish %, chiqib ketganlar soni |
 | `/results ID` | Bitta so‘rovnoma: har bir variant `ovoz / reja (%)`, qancha qolgani, chiqib ketganlar |
 | `/reja` | Faol so‘rovnoma variantlariga reja kiritish/o‘zgartirish (pastda batafsil) |
+| `/tahrir` | Variantlar nomini o‘zgartirish, yangi variant qo‘shish |
 | `/royxat` | Kim kimga ovoz bergan va kanaldan chiqib ketganlar ro‘yxati, Excel (CSV) fayl |
 | `/target ID 130`, `/target ID 2 150` | Rejani tezkor o‘zgartirish (eski usul) |
 | `/deadline ID 25.12.2026 18:00` | Muddatni o‘zgartirish (`3 kun`, `12 soat` ham bo‘ladi; `off` — olib tashlash) |
