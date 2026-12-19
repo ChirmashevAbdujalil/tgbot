@@ -22,6 +22,9 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    foydalanuvchiga esa xabar boradi. Kanalga **qayta a’zo bo‘lsa, ovozi avtomatik ravishda avvalgi variantiga tiklanadi**
    (barcha majburiy kanallarga qaytgandan keyin; yopilgan yoki muddati tugagan so‘rovnomada tiklanmaydi;
    agar u o‘zi qayta ovoz bergan bo‘lsa — tiklanmaydi, ikki marta hisoblanmaydi).
+   Chiqib ketgan foydalanuvchiga boradigan xabarda **«📢 Kanalga qaytish»** tugmalari bo‘ladi (u a’zo bo‘lmagan
+   barcha kanallar, asosiy kanal birinchi) va «✅ A’zo bo‘ldim — tekshirish» tugmasi — bir bosishda qaytib, ovozini tiklaydi.
+   Admin chiqarib yuborgan (ban) foydalanuvchiga tugma o‘rniga adminlarga murojaat qilish so‘raladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
 ## /reja — faol so‘rovnomaga reja kiritish
