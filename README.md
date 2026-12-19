@@ -67,6 +67,10 @@ Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga h
   tugashiga qancha qolgani va «📢 Kanalga qaytish» tugmalari. Avval namuna va odamlar soni ko‘rsatiladi, «Yuborish»
   bosilgandan keyin yuboriladi. Bir odamga 12 soatda ko‘pi bilan bitta eslatma; chiqarib yuborilganlarga yuborilmaydi;
   kanalga allaqachon qaytganlarning ovozi darhol tiklanadi. Ko‘p odam bo‘lsa — «▶️ Davom ettirish» tugmasi chiqadi.
+- `/bloklaganlar` (`/bloklaganlar ID`) — botga xabar yetib bormaydiganlar: botni bloklagan, akkaunti o‘chirilgan,
+  chat topilmadi — ismi, username, qaysi variantga ovoz bergani (faol yoki ayirilgan) bilan. «🔎 Haqiqiy holatni
+  tekshirish» har bir ovoz berganga ko‘rinmas «yozmoqda…» signalini yuborib, kim haqiqatan bloklaganini aniqlaydi
+  (xabar qoldirmaydi). Botga qayta yozgan yoki /start bosgan foydalanuvchi ro‘yxatdan avtomatik chiqadi.
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
