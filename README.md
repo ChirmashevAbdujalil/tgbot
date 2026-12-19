@@ -59,6 +59,9 @@ Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga h
   Eng yangisi yuqorida, 20 tadan sahifalarga bo‘lingan (◀️ ▶️), variant bo‘yicha filtr tugmalari bor.
 - «🚪 Chiqib ketganlar» — kim, qaysi variantdan, **qaysi kanaldan** chiqib ketgani (yoki chiqarib yuborilgani) va qachon.
 - «♻️ Qaytganlar» — kanalga qayta a’zo bo‘lib, ovozi avtomatik tiklanganlar.
+- «📊 Chiqib ketish statistikasi» (yoki `/chiqqanlar`, `/chiqqanlar ID`) — nechta odam chiqib ketgani (o‘zi chiqdi /
+  chiqarib yuborildi), **qaysi kanaldan nechta**, nechtasi qaytgani, hozir nechta ovoz ayirilgani va qaysi variantdan.
+  ID ko‘rsatilmasa — barcha so‘rovnomalar bo‘yicha umumiy. Faqat ovoz bergandan keyin chiqib ketganlar hisoblanadi.
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
