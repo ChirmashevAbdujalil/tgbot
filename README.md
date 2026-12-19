@@ -62,6 +62,11 @@ Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga h
 - «📊 Chiqib ketish statistikasi» (yoki `/chiqqanlar`, `/chiqqanlar ID`) — nechta odam chiqib ketgani (o‘zi chiqdi /
   chiqarib yuborildi), **qaysi kanaldan nechta**, nechtasi qaytgani, hozir nechta ovoz ayirilgani va qaysi variantdan.
   ID ko‘rsatilmasa — barcha so‘rovnomalar bo‘yicha umumiy. Faqat ovoz bergandan keyin chiqib ketganlar hisoblanadi.
+- «📨 Chiqib ketganlarga eslatma» (yoki `/eslatma`, `/eslatma ID`) — ovozi ayirilgan va hali qaytmagan har bir
+  foydalanuvchiga shaxsiy xabar: qaysi kanal(lar)dan chiqqani, qaysi variantga bergan ovozi ayirilgani, so‘rovnoma
+  tugashiga qancha qolgani va «📢 Kanalga qaytish» tugmalari. Avval namuna va odamlar soni ko‘rsatiladi, «Yuborish»
+  bosilgandan keyin yuboriladi. Bir odamga 12 soatda ko‘pi bilan bitta eslatma; chiqarib yuborilganlarga yuborilmaydi;
+  kanalga allaqachon qaytganlarning ovozi darhol tiklanadi. Ko‘p odam bo‘lsa — «▶️ Davom ettirish» tugmasi chiqadi.
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
