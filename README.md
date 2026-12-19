@@ -71,6 +71,9 @@ Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga h
   chat topilmadi — ismi, username, qaysi variantga ovoz bergani (faol yoki ayirilgan) bilan. «🔎 Haqiqiy holatni
   tekshirish» har bir ovoz berganga ko‘rinmas «yozmoqda…» signalini yuborib, kim haqiqatan bloklaganini aniqlaydi
   (xabar qoldirmaydi). Botga qayta yozgan yoki /start bosgan foydalanuvchi ro‘yxatdan avtomatik chiqadi.
+- `/yuborilmadi` (`/yuborilmadi ID`) yoki eslatma hisobotidagi «📋 Kimlarga yuborilmadi» / «✅ Kimlarga yuborildi» —
+  eslatma har bir odamga yetib borgan-bormagani: ID, ism, username, varianti, sababi va vaqti; Excel (CSV) fayl ham bor.
+  Bu funksiyadan oldingi yuborishlarda natija saqlanmagan — ular «❓» bilan chiqadi, «🔎 Tekshirish» ularni aniqlaydi.
 - «📄 Excel (CSV)» — to‘liq ro‘yxat fayl ko‘rinishida (Excel’da ochiladi).
 - `/royxat 1` — 1-so‘rovnoma, `/royxat 1 2` — faqat 2-variantga ovoz berganlar.
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
