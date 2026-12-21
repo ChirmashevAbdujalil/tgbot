@@ -28,6 +28,16 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    Admin chiqarib yuborgan (ban) foydalanuvchiga tugma o‘rniga adminlarga murojaat qilish so‘raladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
+## Albom (2–10 ta rasm)
+
+`/new` dan keyin bir nechta rasmni **birga belgilab** yuborsangiz (albom), bot hammasini yig‘adi va
+«✅ Davom etish» tugmasini chiqaradi — barcha rasmlar yuklangach bosing. Ko‘pi bilan 10 ta rasm (Telegram cheklovi).
+Rasm ostiga yozilgan matn so‘rovnoma matni bo‘ladi, yozilmagan bo‘lsa — bot alohida so‘raydi (albomda 4000 belgigacha).
+
+Telegram albomga tugma qo‘yishga ruxsat bermaydi, shuning uchun kanalda **avval albom**, darhol **ostida matn va
+ovoz berish tugmalari bilan so‘rovnoma posti** chiqadi. Sonlar, TOP-3 ranglari va boshqa hammasi shu postda yangilanadi.
+Bitta rasm yuborilsa — avvalgidek, rasm va tugmalar bitta postda.
+
 ## Kanallar — bot orqali (/new va /kanallar)
 
 So‘rovnoma yaratishda (`/new`) muddatdan keyin bot ikki narsani so‘raydi:
