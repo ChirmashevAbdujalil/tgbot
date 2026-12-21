@@ -5,19 +5,20 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 ## Qanday ishlaydi
 
 1. admin botga `/new` yozadi → **rasm** (ostida matn bilan) yuboradi → **variantlarni** (2 tadan 30 tagacha) har birini yangi qatordan yuboradi →
-   har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip` → **ovoz berish muddatini** kiritadi yoki `/skip`.
-2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post kanalga tugmalar bilan joylanadi.
+   har bir variant uchun **reja** (maqsad, masalan `130`) kiritadi yoki `/skip` → **ovoz berish muddatini** kiritadi yoki `/skip` →
+   **post qaysi kanalga joylanishini** tanlaydi → **ovoz berish uchun majburiy kanallarni** kiritadi (pastda batafsil).
+2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post tanlangan kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
 4. A’zolik ikki bosqichda tekshiriladi:
-   - **Botdan foydalanish uchun** — `REQUIRED_CHANNELS` dagi kanal(lar)ga a’zo bo‘lish shart.
+   - **Botdan foydalanish uchun** — standart kanallarga a’zo bo‘lish shart (oxirgi so‘rovnoma kanallari yoki `/kanallar`).
      A’zo bo‘lmagan foydalanuvchiga bot hech narsa qilmaydi, faqat «➕ Kanalga o‘tish» va
      «✅ A’zo bo‘ldim — tekshirish» tugmalarini ko‘rsatadi.
-   - **Ovoz berish uchun** — yuqoridagilarga qo‘shimcha ravishda **asosiy kanalga** (`POST_CHANNEL`) a’zo bo‘lish shart.
+   - **Ovoz berish uchun** — **shu so‘rovnomaga biriktirilgan** kanallarning hammasiga a’zo bo‘lish shart.
      A’zo bo‘lmasa, ovoz qabul qilinmaydi va a’zo bo‘lish tugmalari chiqadi.
    - A’zo bo‘lsa, ovoz qabul qilinadi va kanal postidagi sonlar yangilanadi.
 5. Har bir foydalanuvchi bitta so‘rovnomada faqat **bir marta** ovoz bera oladi.
 6. Adminlar (`ADMIN_IDS`) uchun umumiy a’zolik tekshiruvi yo‘q.
-7. Ovoz bergan odam **asosiy kanaldan yoki majburiy kanallardan biridan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
+7. Ovoz bergan odam **shu so‘rovnomaning majburiy kanallaridan biridan chiqib ketsa**, uning ovozi avtomatik bekor qilinadi:
    variant soni kamayadi (kanal postida ham), statistikada «🚪 chiqib ketgani uchun ayirildi» deb ko‘rsatiladi,
    foydalanuvchiga esa xabar boradi. Kanalga **qayta a’zo bo‘lsa, ovozi avtomatik ravishda avvalgi variantiga tiklanadi**
    (barcha majburiy kanallarga qaytgandan keyin; yopilgan yoki muddati tugagan so‘rovnomada tiklanmaydi;
@@ -26,6 +27,32 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    barcha kanallar, asosiy kanal birinchi) va «✅ A’zo bo‘ldim — tekshirish» tugmasi — bir bosishda qaytib, ovozini tiklaydi.
    Admin chiqarib yuborgan (ban) foydalanuvchiga tugma o‘rniga adminlarga murojaat qilish so‘raladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
+
+## Kanallar — bot orqali (/new va /kanallar)
+
+So‘rovnoma yaratishda (`/new`) muddatdan keyin bot ikki narsani so‘raydi:
+
+1. **📢 Post qaysi kanalga joylansin** — taklif qilingan tugmadan tanlang yoki yuboring: `@kanal`,
+   `https://t.me/kanal`, yopiq kanal bo‘lsa — o‘sha kanaldan biror postni botga **forward** qiling.
+2. **🔐 Ovoz berish uchun majburiy kanallar** — post kanali avtomatik majburiy (birinchi turadi). Qo‘shimcha kanallarni
+   xuddi shunday yuboring (bir nechtasini har birini yangi qatordan, yoki bittadan forward), «📋 Avvalgidek» —
+   oldingi so‘rovnoma kanallari, «🗑» — qo‘shimchalarni olib tashlash, «✅ Tayyor» — davom etish.
+
+Bot har bir kanalni **darhol tekshiradi**: kanal mavjudmi va bot unda **admin**mi (post kanalida — post joylash huquqi
+bilan). Admin bo‘lmasa, kanal qabul qilinmaydi va sababi yoziladi — keyin ovoz berishda xato bo‘lmaydi.
+
+Har bir so‘rovnoma **o‘z kanallari** bo‘yicha ishlaydi: ovoz berishda a’zolik, kanaldan chiqib ketganda ovozni
+ayirish, qaytganda tiklash, «Kanalga qaytish» tugmalari, `/eslatma` va `/chiqqanlar` — hammasi shu ro‘yxat bo‘yicha.
+
+**`/kanallar`** — sozlamalar:
+- **Standart kanallar** — botdan foydalanish (`/start`) uchun majburiy va yangi so‘rovnomada «Avvalgidek» deb taklif
+  qilinadi. So‘rovnoma joylanganda avtomatik shu so‘rovnoma kanallariga o‘zgaradi; «✏️ Standart kanallarni o‘zgartirish»
+  bilan qo‘lda ham o‘zgartiriladi.
+- **Faol so‘rovnoma kanallari** — «✏️ #ID majburiy kanallarini o‘zgartirish». Yangi ovozlar va chiqib ketish nazorati
+  yangi ro‘yxat bo‘yicha ishlaydi, allaqachon berilgan ovozlarga ta’sir qilmaydi. Post kanali o‘zgarmaydi.
+
+Vercel’dagi `POST_CHANNEL` / `REQUIRED_CHANNELS` endi faqat boshlang‘ich qiymat: bot orqali birinchi marta
+kanal tanlanmaguncha va shu funksiyadan oldin yaratilgan so‘rovnomalar uchun ishlatiladi.
 
 ## /reja — faol so‘rovnomaga reja kiritish
 
@@ -79,7 +106,7 @@ Reja kiritilgan bo‘lsa va hammaning rejasi bir xil bo‘lsa, yangi variantga h
 - Oddiy foydalanuvchilar bu buyruqni ishlata olmaydi.
 - Har bir qator: `ID 1315159345 (Ism Familiya, @username) → Variant · vaqt`. Ismi saqlanmagan eski ovozlar uchun bot ism va username ni Telegram’dan o‘zi olib, saqlab qo‘yadi (botni bloklaganlar faqat ID bilan qoladi).
 
-Ovoz **asosiy kanaldan** yoki **`REQUIRED_CHANNELS` dagi kanallardan** biridan chiqib ketilganda ayiriladi
+Ovoz **shu so‘rovnomaning majburiy kanallaridan** biridan chiqib ketilganda ayiriladi
 (ovoz berish uchun ularning hammasiga a’zolik shart).
 
 ## Tugma ranglari
@@ -182,7 +209,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 |---|---|---|
 | `BOT_TOKEN` | `123456:AAA...` | BotFather tokeni |
 | `ADMIN_IDS` | `111111111,222222222` | So‘rovnoma yarata oladiganlar |
-| `POST_CHANNEL` | `@mening_kanalim` | **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
+| `POST_CHANNEL` | `@mening_kanalim` | Ixtiyoriy (endi kanal bot orqali tanlanadi — boshlang‘ich qiymat). **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
 | `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. Qo‘shimcha majburiy kanallar. Botdan foydalanish va ovoz berish uchun asosiy kanal **va** shu kanallarga a’zolik shart; ro‘yxatlarda asosiy kanal birinchi turadi |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
 | `SHOW_COUNTS` | `true` | Tugmalarda ovozlar soni ko‘rinsinmi |
