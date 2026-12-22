@@ -10,7 +10,8 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
 2. Bot ko‘rinishini ko‘rsatadi, «✅ Joylash» bosilsa — post tanlangan kanalga tugmalar bilan joylanadi.
 3. Kanaldagi variant tugmasi bosilganda foydalanuvchi **botga o‘tadi**.
 4. A’zolik ikki bosqichda tekshiriladi:
-   - **Botdan foydalanish uchun** — standart kanallarga a’zo bo‘lish shart (oxirgi so‘rovnoma kanallari yoki `/kanallar`).
+   - **Botdan foydalanish uchun** — faol so‘rovnomalarga kiritilgan kanallarga a’zo bo‘lish shart
+     (faol so‘rovnoma bo‘lmasa — a’zolik so‘ralmaydi).
      A’zo bo‘lmagan foydalanuvchiga bot hech narsa qilmaydi, faqat «➕ Kanalga o‘tish» va
      «✅ A’zo bo‘ldim — tekshirish» tugmalarini ko‘rsatadi.
    - **Ovoz berish uchun** — **shu so‘rovnomaga biriktirilgan** kanallarning hammasiga a’zo bo‘lish shart.
@@ -37,8 +38,8 @@ foydalanuvchiga oddiy matn qilib yuboradi. `url` `https://` bilan boshlansa — 
 tugmasi (Telegram ichida ochiladi), boshqacha bo‘lsa — oddiy havola tugmasi. Xato bo‘lsa (tarmoq, 403, 3xx, 5xx,
 JSON emas) foydalanuvchiga «Hozir tasdiqlab bo‘lmadi…» deb yoziladi, sababi Vercel loglariga yoziladi.
 
-Sayt `ok: true` qaytargan foydalanuvchini bot eslab qoladi. Shunday talaba botning **standart kanallaridan**
-(`/kanallar`) biridan chiqsa, bot unga darhol ismi bilan eslatma yuboradi: «iqtidorasti.uz platformasidagi
+Sayt `ok: true` qaytargan foydalanuvchini bot eslab qoladi. Shunday talaba **faol so‘rovnomalarga kiritilgan
+kanallardan** biridan chiqsa, bot unga darhol ismi bilan eslatma yuboradi: «iqtidorasti.uz platformasidagi
 so‘rovnomada bergan ovozingiz bekor qilinmasligi uchun kanalga qayta a’zo bo‘ling… Kuningiz yaxshi o‘tsin!» —
 «📢 Kanalga qaytish», «✅ A’zo bo‘ldim — tekshirish» va «📝 So‘rovnomaga qaytish» tugmalari bilan. Barcha kanallarga
 qaytgach — rahmat xabari. Bot so‘rovnomasida ham ovoz bergan bo‘lsa, ikkalasi bitta xabarda.
@@ -73,15 +74,15 @@ bilan). Admin bo‘lmasa, kanal qabul qilinmaydi va sababi yoziladi — keyin ov
 Har bir so‘rovnoma **o‘z kanallari** bo‘yicha ishlaydi: ovoz berishda a’zolik, kanaldan chiqib ketganda ovozni
 ayirish, qaytganda tiklash, «Kanalga qaytish» tugmalari, `/eslatma` va `/chiqqanlar` — hammasi shu ro‘yxat bo‘yicha.
 
-**`/kanallar`** — sozlamalar:
-- **Standart kanallar** — botdan foydalanish (`/start`) uchun majburiy va yangi so‘rovnomada «Avvalgidek» deb taklif
-  qilinadi. So‘rovnoma joylanganda avtomatik shu so‘rovnoma kanallariga o‘zgaradi; «✏️ Standart kanallarni o‘zgartirish»
-  bilan qo‘lda ham o‘zgartiriladi.
-- **Faol so‘rovnoma kanallari** — «✏️ #ID majburiy kanallarini o‘zgartirish». Yangi ovozlar va chiqib ketish nazorati
-  yangi ro‘yxat bo‘yicha ishlaydi, allaqachon berilgan ovozlarga ta’sir qilmaydi. Post kanali o‘zgarmaydi.
+Majburiy kanallar **faqat so‘rovnoma yaratishda** kiritiladi — «standart» kanallar yo‘q. Botdan foydalanish (`/start`)
+uchun hozir faol so‘rovnomalarning kanallariga a’zolik tekshiriladi; faol so‘rovnoma bo‘lmasa, a’zolik so‘ralmaydi.
+«📋 Avvalgidek» — oxirgi so‘rovnomada kiritilgan kanallar.
 
-Vercel’dagi `POST_CHANNEL` / `REQUIRED_CHANNELS` endi faqat boshlang‘ich qiymat: bot orqali birinchi marta
-kanal tanlanmaguncha va shu funksiyadan oldin yaratilgan so‘rovnomalar uchun ishlatiladi.
+**`/kanallar`** — faol so‘rovnomalar kanallari va «✏️ #ID majburiy kanallarini o‘zgartirish». Yangi ovozlar va chiqib
+ketish nazorati yangi ro‘yxat bo‘yicha ishlaydi, allaqachon berilgan ovozlarga ta’sir qilmaydi. Post kanali o‘zgarmaydi.
+
+Vercel’dagi `POST_CHANNEL` / `REQUIRED_CHANNELS` faqat shu funksiyadan oldin yaratilgan (kanallari kiritilmagan)
+so‘rovnomalar uchun ishlatiladi — ularni ham `/kanallar` orqali o‘zgartirish mumkin.
 
 ## /reja — faol so‘rovnomaga reja kiritish
 
