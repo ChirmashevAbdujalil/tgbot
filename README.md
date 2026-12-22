@@ -28,6 +28,18 @@ Vercel’da (bepul tarifda ham) ishlaydi — webhook orqali, server doimiy ishla
    Admin chiqarib yuborgan (ban) foydalanuvchiga tugma o‘rniga adminlarga murojaat qilish so‘raladi.
    Yakunlangan (`/close`) so‘rovnomalar natijasi o‘zgarmaydi.
 
+## iqtidorasti.uz so‘rovnomasi — Telegram akkauntni tasdiqlash
+
+Saytdagi tugma foydalanuvchini botga `/start sv_XXXX` bilan yuboradi. Bunday `/start` da bot oddiy javob o‘rniga
+`https://iqtidorasti.uz/telegram/survey-link/` ga POST so‘rov yuboradi (`X-Bot-Secret` sarlavhasi bilan; tana:
+`code`, `telegram_id`, `username`, `first_name`; 10 soniya kutadi, redirectga ergashmaydi) va sayt qaytargan `text` ni
+foydalanuvchiga oddiy matn qilib yuboradi. `url` `https://` bilan boshlansa — «📝 So‘rovnomaga qaytish» Mini App
+tugmasi (Telegram ichida ochiladi), boshqacha bo‘lsa — oddiy havola tugmasi. Xato bo‘lsa (tarmoq, 403, 3xx, 5xx,
+JSON emas) foydalanuvchiga «Hozir tasdiqlab bo‘lmadi…» deb yoziladi, sababi Vercel loglariga yoziladi.
+
+Kerakli muhit o‘zgaruvchisi: `SURVEY_BOT_SECRET` — sayt bilan bir xil maxfiy kalit (kodda yo‘q, faqat Vercel’da).
+Boshqa `/start` lar (parametrsiz, ovoz berish `v1_2` va h.k.) avvalgidek ishlaydi.
+
 ## Albom (2–10 ta rasm)
 
 `/new` dan keyin bir nechta rasmni **birga belgilab** yuborsangiz (albom), bot hammasini yig‘adi va
@@ -219,6 +231,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 |---|---|---|
 | `BOT_TOKEN` | `123456:AAA...` | BotFather tokeni |
 | `ADMIN_IDS` | `111111111,222222222` | So‘rovnoma yarata oladiganlar |
+| `SURVEY_BOT_SECRET` | `uzun_tasodifiy_kalit` | iqtidorasti.uz bilan bog‘lash uchun maxfiy kalit (sayt bilan bir xil). Bo‘lmasa, `sv_` havolalarida «Hozir tasdiqlab bo‘lmadi» chiqadi |
 | `POST_CHANNEL` | `@mening_kanalim` | Ixtiyoriy (endi kanal bot orqali tanlanadi — boshlang‘ich qiymat). **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
 | `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. Qo‘shimcha majburiy kanallar. Botdan foydalanish va ovoz berish uchun asosiy kanal **va** shu kanallarga a’zolik shart; ro‘yxatlarda asosiy kanal birinchi turadi |
 | `WEBHOOK_SECRET` | `MaxfiySoz_123` | Faqat `A-Z a-z 0-9 _ -` |
