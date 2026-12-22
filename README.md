@@ -87,6 +87,20 @@ ketish nazorati yangi ro‘yxat bo‘yicha ishlaydi, allaqachon berilgan ovozlar
 Vercel’dagi `POST_CHANNEL` / `REQUIRED_CHANNELS` faqat shu funksiyadan oldin yaratilgan (kanallari kiritilmagan)
 so‘rovnomalar uchun ishlatiladi — ularni ham `/kanallar` orqali o‘zgartirish mumkin.
 
+## /qogoz — qog‘oz ovozlar
+
+Mas’ullar qog‘oz variantda yig‘gan ovozlarni admin variantlarga qo‘shadi: `/qogoz` (yoki `/results` dagi
+«📝 Qog‘oz ovozlarni kiritish»), keyin variant raqami va son:
+
+- `3+25` — 3-variantga 25 ta qo‘shish; `3-5` — xato bo‘lsa ayirish; `3=40` — aniq son qilib belgilash;
+- bir nechtasi — har biri yangi qatordan yoki vergul bilan (`2+30, 5+12`);
+- variantlar soniga teng sonlar ro‘yxati — har biriga tartib bilan qo‘shiladi.
+
+Bot oldin natijani ko‘rsatadi, «✅ Tasdiqlash» dan keyin saqlaydi va kanal postidagi sonlar, TOP-3 va reja ranglari
+**jami** (bot orqali + qog‘oz) bo‘yicha yangilanadi. Qog‘oz ovozlar alohida saqlanadi: `/results` da har bir variant
+uchun «📱 bot orqali · 📝 qog‘oz» ko‘rinadi, kanaldan chiqib ketish faqat bot orqali berilgan ovozlarga ta’sir qiladi.
+«🧾 Kiritish tarixi» — kim, qachon, qaysi variantga qancha kiritgani. Tezkor: `/qogoz 1 3+25`.
+
 ## /reja — faol so‘rovnomaga reja kiritish
 
 `/reja` yozilsa, bot faol so‘rovnomani tanlashni so‘raydi (bitta bo‘lsa — darhol ochadi), har bir variantning
