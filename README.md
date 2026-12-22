@@ -37,6 +37,13 @@ foydalanuvchiga oddiy matn qilib yuboradi. `url` `https://` bilan boshlansa — 
 tugmasi (Telegram ichida ochiladi), boshqacha bo‘lsa — oddiy havola tugmasi. Xato bo‘lsa (tarmoq, 403, 3xx, 5xx,
 JSON emas) foydalanuvchiga «Hozir tasdiqlab bo‘lmadi…» deb yoziladi, sababi Vercel loglariga yoziladi.
 
+Sayt `ok: true` qaytargan foydalanuvchini bot eslab qoladi. Shunday talaba botning **standart kanallaridan**
+(`/kanallar`) biridan chiqsa, bot unga darhol ismi bilan eslatma yuboradi: «iqtidorasti.uz platformasidagi
+so‘rovnomada bergan ovozingiz bekor qilinmasligi uchun kanalga qayta a’zo bo‘ling… Kuningiz yaxshi o‘tsin!» —
+«📢 Kanalga qaytish», «✅ A’zo bo‘ldim — tekshirish» va «📝 So‘rovnomaga qaytish» tugmalari bilan. Barcha kanallarga
+qaytgach — rahmat xabari. Bot so‘rovnomasida ham ovoz bergan bo‘lsa, ikkalasi bitta xabarda.
+Platformadagi ovozni bot o‘zgartirmaydi — buni sayt hal qiladi.
+
 Kerakli muhit o‘zgaruvchisi: `SURVEY_BOT_SECRET` — sayt bilan bir xil maxfiy kalit (kodda yo‘q, faqat Vercel’da).
 Boshqa `/start` lar (parametrsiz, ovoz berish `v1_2` va h.k.) avvalgidek ishlaydi.
 
