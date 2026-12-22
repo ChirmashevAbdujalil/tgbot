@@ -64,7 +64,9 @@ So‘rovnoma yaratishda (`/new`) muddatdan keyin bot ikki narsani so‘raydi:
 
 1. **📢 Post qaysi kanalga joylansin** — taklif qilingan tugmadan tanlang yoki yuboring: `@kanal`,
    `https://t.me/kanal`, yopiq kanal bo‘lsa — o‘sha kanaldan biror postni botga **forward** qiling.
-2. **🔐 Ovoz berish uchun majburiy kanallar** — post kanali avtomatik majburiy (birinchi turadi). Qo‘shimcha kanallarni
+2. **🔐 Ovoz berish uchun majburiy kanallar** — post kanali odatda majburiy (birinchi turadi); «🔓 Post kanalini
+   majburiy qilmaslik» bosilsa — post o‘sha kanalda chiqadi, lekin unga a’zolik talab qilinmaydi. Ro‘yxat bo‘sh
+   qolsa — a’zolik umuman talab qilinmaydi. Qo‘shimcha kanallarni
    xuddi shunday yuboring (bir nechtasini har birini yangi qatordan, yoki bittadan forward), «📋 Avvalgidek» —
    oldingi so‘rovnoma kanallari, «🗑» — qo‘shimchalarni olib tashlash, «✅ Tayyor» — davom etish.
 
