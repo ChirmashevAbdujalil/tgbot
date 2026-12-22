@@ -238,6 +238,7 @@ So‘rovnoma joylanadigan kanalga **va** a’zolik tekshiriladigan har bir kanal
 |---|---|---|
 | `BOT_TOKEN` | `123456:AAA...` | BotFather tokeni |
 | `ADMIN_IDS` | `111111111,222222222` | So‘rovnoma yarata oladiganlar |
+| `RECOMMEND_CHANNEL` | `@abdujalil_chirmashev` | Ixtiyoriy. Ovoz qabul qilingandan keyin alohida xabarda «💡 Tavsiya» qilinadigan kanal (standart — @abdujalil_chirmashev). `off` — o‘chiriladi |
 | `SURVEY_BOT_SECRET` | `uzun_tasodifiy_kalit` | iqtidorasti.uz bilan bog‘lash uchun maxfiy kalit (sayt bilan bir xil). Bo‘lmasa, `sv_` havolalarida «Hozir tasdiqlab bo‘lmadi» chiqadi |
 | `POST_CHANNEL` | `@mening_kanalim` | Ixtiyoriy (endi kanal bot orqali tanlanadi — boshlang‘ich qiymat). **Asosiy kanal**: post shu yerga joylanadi, ovoz berish uchun shu kanalga a’zolik shart (`@username` yoki `-100...`) |
 | `REQUIRED_CHANNELS` | `@kanal1,@kanal2` | Ixtiyoriy. Qo‘shimcha majburiy kanallar. Botdan foydalanish va ovoz berish uchun asosiy kanal **va** shu kanallarga a’zolik shart; ro‘yxatlarda asosiy kanal birinchi turadi |
