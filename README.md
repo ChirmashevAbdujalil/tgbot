@@ -56,7 +56,8 @@ Rasm ostiga yozilgan matn so‘rovnoma matni bo‘ladi, yozilmagan bo‘lsa — 
 
 Telegram albomga tugma qo‘yishga ruxsat bermaydi, shuning uchun kanalda **avval albom**, darhol **ostida matn va
 ovoz berish tugmalari bilan so‘rovnoma posti** chiqadi. Sonlar, TOP-3 ranglari va boshqa hammasi shu postda yangilanadi.
-Bitta rasm yuborilsa — avvalgidek, rasm va tugmalar bitta postda.
+Bitta rasm yuborilsa — avvalgidek, rasm va tugmalar bitta postda. Matn 1024 belgidan uzun bo‘lsa (Telegram rasm osti
+cheklovi), bitta rasmda ham xuddi albomdagidek: avval rasm, darhol ostida matn va tugmalar (4000 belgigacha).
 
 ## Kanallar — bot orqali (/new va /kanallar)
 
