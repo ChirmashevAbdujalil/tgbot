@@ -87,6 +87,26 @@ ketish nazorati yangi ro‘yxat bo‘yicha ishlaydi, allaqachon berilgan ovozlar
 Vercel’dagi `POST_CHANNEL` / `REQUIRED_CHANNELS` faqat shu funksiyadan oldin yaratilgan (kanallari kiritilmagan)
 so‘rovnomalar uchun ishlatiladi — ularni ham `/kanallar` orqali o‘zgartirish mumkin.
 
+## /audit — nakrutka (soxta ovoz) auditi
+
+`/audit` (yoki `/audit ID`) bazadagi barcha ovozlarni tahlil qiladi va har bir variant bo‘yicha shubhali ovozlar
+sonini ko‘rsatadi (🟢 toza · 🟡 e’tibor bering · 🔴 shubhali ovozlar 25%+). Tekshiriladigan belgilar:
+
+| Belgi | Ball | Ma’nosi |
+|---|---|---|
+| 🧬 ID lar ketma-ket | 3 | akkauntlar deyarli bir vaqtda ochilgan va bitta variantga ovoz bergan (3+ ta) |
+| 🌊 To‘lqin | 2 | 10 daqiqada bitta variantga 10+ ovoz va shu paytdagi ovozlarning 80%+ i |
+| 👥 Bir xil ism | 2 | bitta variantda bir xil ism 3+ marta |
+| 🏃 Tez chiqib ketgan | 2 | ovoz berib 1 soat ichida kanaldan chiqqan |
+| Eng yangi akkaunt | 1 | ID bo‘yicha eng yuqori 10% |
+| G‘ayrioddiy ism / akkaunt topilmadi | 1 | harfsiz, raqamli, juda qisqa ism; o‘chirilgan akkaunt |
+| Tun / username yo‘q | 0.5 | 01:00–06:00 da ovoz bergan; username yo‘q |
+
+Ball **3.5** va undan yuqori bo‘lsa — shubhali. Qog‘oz ovozlar ham tekshiriladi: 50+ lik bir martalik o‘zgarish, muddat
+tugagandan keyingi kiritish, bot orqali ovozdan ko‘p qog‘oz ovoz. «🚩 Shubhali ovozlar» — ro‘yxat (ID, ism, belgilar),
+«📄 To‘liq hisobot (CSV)» — har bir ovoz bali bilan. Belgilar **shubha, isbot emas**: guruh bo‘lib birga ovoz berish
+ham to‘lqin beradi, shuning uchun bitta belgining o‘zi bilan ovoz shubhali deb hisoblanmaydi. Audit ovozlarni o‘chirmaydi.
+
 ## /qogoz — qog‘oz ovozlar
 
 Mas’ullar qog‘oz variantda yig‘gan ovozlarni admin variantlarga qo‘shadi: `/qogoz` (yoki `/results` dagi
