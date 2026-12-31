@@ -105,7 +105,8 @@ sonini ko‘rsatadi (🟢 toza · 🟡 e’tibor bering · 🔴 shubhali ovozlar
 **📈 Sakrashlar va dinamika.** Audit har bir variantning soatlik ovozlarini ko‘rib, **sakrashlarni** topadi: bir soatda
 15+ ovoz, odatdagidan 4 barobar ko‘p va shu soatdagi ovozlarning 60%+ i. «🔬 Sakrash tahlili» sakrash paytidagi ovozlarni
 qolgan ovozlar bilan solishtiradi: yangi akkauntlar ulushi, username va profil rasmi yo‘qlar, ID lari ketma-ketlar,
-bir xil ismlar, tun, ovozlar oralig‘i bir xilligi (CV — robotlarda 0.5 dan past), Premium va Telegram tili (shu
+bir xil ismlar, tun, eng zich daqiqadagi ovozlar (30+ — odamlarga xos emas), tasodifiy (avtomatik yaratilgan)
+username’lar, Vyetnamcha ism/username’lar (sotib olingan akkauntlar belgisi), ovozlar oralig‘i bir xilligi (CV — robotlarda 0.5 dan past), Premium va Telegram tili (shu
 yangilanishdan keyingi ovozlar uchun) — va xulosa beradi: 🔴 kuchli belgilar (3+ dalil) · 🟠 jiddiy shubha · 🟡 kuchsiz ·
 🟢 farq yo‘q (tabiiy). Sakrash ovozlari ro‘yxati CSV da. «📈 Ovozlar dinamikasi» — kunlar bo‘yicha va har bir variant
 soatma-soat grafigi (🔺 — sakrash). «♻️ Ommaviy qayta tiklanishlar» — kanalga qaytganlar ovozi tiklangan paytlar
