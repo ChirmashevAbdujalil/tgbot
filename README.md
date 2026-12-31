@@ -102,6 +102,16 @@ sonini ko‘rsatadi (🟢 toza · 🟡 e’tibor bering · 🔴 shubhali ovozlar
 | G‘ayrioddiy ism / akkaunt topilmadi | 1 | harfsiz, raqamli, juda qisqa ism; o‘chirilgan akkaunt |
 | Tun / username yo‘q | 0.5 | 01:00–06:00 da ovoz bergan; username yo‘q |
 
+**📈 Sakrashlar va dinamika.** Audit har bir variantning soatlik ovozlarini ko‘rib, **sakrashlarni** topadi: bir soatda
+15+ ovoz, odatdagidan 4 barobar ko‘p va shu soatdagi ovozlarning 60%+ i. «🔬 Sakrash tahlili» sakrash paytidagi ovozlarni
+qolgan ovozlar bilan solishtiradi: yangi akkauntlar ulushi, username va profil rasmi yo‘qlar, ID lari ketma-ketlar,
+bir xil ismlar, tun, ovozlar oralig‘i bir xilligi (CV — robotlarda 0.5 dan past), Premium va Telegram tili (shu
+yangilanishdan keyingi ovozlar uchun) — va xulosa beradi: 🔴 kuchli belgilar (3+ dalil) · 🟠 jiddiy shubha · 🟡 kuchsiz ·
+🟢 farq yo‘q (tabiiy). Sakrash ovozlari ro‘yxati CSV da. «📈 Ovozlar dinamikasi» — kunlar bo‘yicha va har bir variant
+soatma-soat grafigi (🔺 — sakrash). «♻️ Ommaviy qayta tiklanishlar» — kanalga qaytganlar ovozi tiklangan paytlar
+(post’dagi son oshadi, lekin bu yangi ovoz emas). «🖼 Profil rasmlarini tekshirish» — har bir ovoz beruvchida profil
+rasmi bor-yo‘qligi (belgi, 1 ball).
+
 **📢 Kanal a’zoligi** (auditdagi «📢 Kanal a’zoligini tekshirish»): har bir variantga ovoz berganlar (faqat hisobdagi,
 faol ovozlar) tanlangan kanalga — masalan `@maroq_game` — hozir a’zomi yoki yo‘qligi tekshiriladi va variantlar
 bo‘yicha ✅ a’zo / ❌ a’zo emas ulushi ko‘rsatiladi, a’zo bo‘lmaganlar ro‘yxati bilan. Bot o‘sha kanalda admin bo‘lishi
