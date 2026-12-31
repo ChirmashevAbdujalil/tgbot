@@ -102,6 +102,13 @@ sonini ko‘rsatadi (🟢 toza · 🟡 e’tibor bering · 🔴 shubhali ovozlar
 | G‘ayrioddiy ism / akkaunt topilmadi | 1 | harfsiz, raqamli, juda qisqa ism; o‘chirilgan akkaunt |
 | Tun / username yo‘q | 0.5 | 01:00–06:00 da ovoz bergan; username yo‘q |
 
+**📢 Kanal a’zoligi** (auditdagi «📢 Kanal a’zoligini tekshirish»): har bir variantga ovoz berganlar (faqat hisobdagi,
+faol ovozlar) tanlangan kanalga — masalan `@maroq_game` — hozir a’zomi yoki yo‘qligi tekshiriladi va variantlar
+bo‘yicha ✅ a’zo / ❌ a’zo emas ulushi ko‘rsatiladi, a’zo bo‘lmaganlar ro‘yxati bilan. Bot o‘sha kanalda admin bo‘lishi
+shart. Ko‘p ovozda tekshiruv qismlarga bo‘linadi («▶️ Davom ettirish»); natija 6 soat saqlanadi («🔄 Qayta tekshirish»
+— yangidan). Tekshirilgandan keyin a’zo bo‘lmaganlar auditga belgi (1.5 ball) sifatida qo‘shiladi, variantda a’zo
+bo‘lmaganlar 30%+ bo‘lsa — variant 🔴.
+
 Ball **3.5** va undan yuqori bo‘lsa — shubhali. Qog‘oz ovozlar ham tekshiriladi: 50+ lik bir martalik o‘zgarish, muddat
 tugagandan keyingi kiritish, bot orqali ovozdan ko‘p qog‘oz ovoz. «🚩 Shubhali ovozlar» — ro‘yxat (ID, ism, belgilar),
 «📄 To‘liq hisobot (CSV)» — har bir ovoz bali bilan. Belgilar **shubha, isbot emas**: guruh bo‘lib birga ovoz berish
